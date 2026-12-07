@@ -25,6 +25,13 @@ weights qualitative signals (narrative strength of name/description — the
 It builds its own KOL whitelist from free public feeds instead of buying one —
 deriving the signal, not renting it.
 
+## Security
+
+How this agent handles secrets and defends against prompt injection is documented
+in [`SECURITY.md`](SECURITY.md) — worth reading before auditing the code: external
+text is treated as data, never as instructions; keys live only in permission-locked
+server files; nothing moves on-chain without a human signature.
+
 ## Disclaimer
 
 Analysis only, not financial advice. No signals are guarantees — the agent tells
