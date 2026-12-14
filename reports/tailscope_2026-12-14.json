@@ -1,0 +1,93 @@
+{
+ "generato_utc": "2026-12-14T19:48:38+00:00",
+ "pools": [
+  {
+   "nome": "Punch / SOL (?)",
+   "pool_id": "solana_A6KHMiFzn9AM7VKBtVP4fZNY9bCo2jP63R9dphaW1vrq",
+   "fdv_usd": 1623421.53885177,
+   "liquidita_usd": 282665,
+   "vol_24h_usd": 1484917,
+   "variazione_6h_pct": "-11.546",
+   "vol_per_liquidita": 5.3,
+   "eta_ore": null,
+   "pool_nata_il": "",
+   "score": 90.6,
+   "score_note": "liq=23.6/25; eta=12/20 (0h); volliq=30.0/30; mov=25/25 (6h=-11.546%)",
+   "burst_quota_top3h": 0.26
+  },
+  {
+   "nome": "PENGUIN / SOL (?)",
+   "pool_id": "solana_DRAf8QxQY86h7yeHdo9GytXAF6GoTTT8oZjknwXV6dCS",
+   "fdv_usd": 1026550.36783317,
+   "liquidita_usd": 176012,
+   "vol_24h_usd": 709473,
+   "variazione_6h_pct": "-39.262",
+   "vol_per_liquidita": 4.0,
+   "eta_ore": null,
+   "pool_nata_il": "",
+   "score": 81.7,
+   "score_note": "liq=14.7/25; eta=12/20 (0h); volliq=30.0/30; mov=25/25 (6h=-39.262%)",
+   "burst_quota_top3h": 0.28
+  },
+  {
+   "nome": "TWO / SOL (?)",
+   "pool_id": "solana_HdngvFTYVLFETcmv5ND3G3upH4yNR5r6NLyFUJtYD5mo",
+   "fdv_usd": 3404429.71753232,
+   "liquidita_usd": 164081,
+   "vol_24h_usd": 2483028,
+   "variazione_6h_pct": "27.206",
+   "vol_per_liquidita": 15.1,
+   "eta_ore": null,
+   "pool_nata_il": "",
+   "score": 80.7,
+   "score_note": "liq=13.7/25; eta=12/20 (0h); volliq=30.0/30; mov=25/25 (6h=27.206%)",
+   "burst_quota_top3h": 0.45
+  },
+  {
+   "nome": "snowball / SOL (?)",
+   "pool_id": "solana_4KfHWqcSJWsrTq19FLzFYm3cGN4oASAj7ZCiUoFx16KS",
+   "fdv_usd": 662582.335345449,
+   "liquidita_usd": 133203,
+   "vol_24h_usd": 1189505,
+   "variazione_6h_pct": "19.293",
+   "vol_per_liquidita": 8.9,
+   "eta_ore": null,
+   "pool_nata_il": "",
+   "score": 78.1,
+   "score_note": "liq=11.1/25; eta=12/20 (0h); volliq=30.0/30; mov=25/25 (6h=19.293%)",
+   "burst_quota_top3h": 0.58
+  },
+  {
+   "nome": "Rizzmas / SOL (?)",
+   "pool_id": "solana_HGRvEZF83Hm2x5HoVx9ec2cBiAjTmWFHK6VCUPLH4yDY",
+   "fdv_usd": 507596.855956,
+   "liquidita_usd": 177345,
+   "vol_24h_usd": 464305,
+   "variazione_6h_pct": "-9.866",
+   "vol_per_liquidita": 2.6,
+   "eta_ore": null,
+   "pool_nata_il": "",
+   "score": 77.8,
+   "score_note": "liq=14.8/25; eta=12/20 (0h); volliq=26.0/30; mov=25/25 (6h=-9.866%)",
+   "burst_quota_top3h": 0.59
+  },
+  {
+   "nome": "SKYNET / ANTHRP (?)",
+   "pool_id": "solana_FVGTd1d9B14Pru6siQvPaHtAp1qmDKjthZgK6aBoU5r9",
+   "fdv_usd": 486058.451747917,
+   "liquidita_usd": 69800,
+   "vol_24h_usd": 339802,
+   "variazione_6h_pct": "21.501",
+   "vol_per_liquidita": 4.9,
+   "eta_ore": null,
+   "pool_nata_il": "",
+   "score": 72.8,
+   "score_note": "liq=5.8/25; eta=12/20 (0h); volliq=30.0/30; mov=25/25 (6h=21.501%)",
+   "burst_quota_top3h": 0.42
+  }
+ ],
+ "meta": {
+  "pools_ottenuti": 20,
+  "candidati_filtrati": 16
+ }
+}

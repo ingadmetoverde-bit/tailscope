@@ -1,14 +1,20 @@
 #!/usr/bin/env python3
 """Tailscope scorer v1 — long-tail Solana pool screener.
-Legge la chiave CoinGecko pro da ~/.cg_api_key (mai stampata/loggata).
-Output: /opt/data/pump_ops/hackathon/reports/tailscope_<gg>.json
+
+Two modes:
+  python3 score_tail.py                      # live sweep (needs your own CoinGecko Pro key in ~/.cg_api_key)
+  python3 score_tail.py --offline-sample     # re-score the bundled sample sweep, no key needed
+Output: ./reports/tailscope_<date>.json (override dir with TAILSCOPE_OUT=/some/dir)
 """
-import json, time, urllib.request, os, sys
+import json, time, urllib.request, os, sys, argparse
 from datetime import datetime, timezone
 
-KEY_PATH = os.path.expanduser("~/.cg_api_key")
+KEY_PATH = os.environ.get("CG_KEY_PATH", "~/.cg_api_key")
+KEY_PATH = os.path.expanduser(KEY_PATH)
 BASE = "https://pro-api.coingecko.com/api/v3"
-OUT_DIR = "/opt/data/pump_ops/hackathon/reports"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT_DIR = os.environ.get("TAILSCOPE_OUT", os.path.join(ROOT, "reports"))
+SAMPLE_PATH = os.path.join(ROOT, "data", "sample_sweep.json")
 
 def key():
     with open(KEY_PATH) as f:
@@ -70,6 +76,27 @@ def score(p):
     p["score"] = round(sum(s), 1)
     p["score_note"] = "; ".join(note)
     return p
+
+def offline_sample(sample_path):
+    """Re-score a shipped snapshot end to end. No key, no network."""
+    with open(sample_path) as f:
+        snap = json.load(f)
+    recs = snap.get("pools") or snap.get("top6") or []
+    if not recs:
+        sys.exit("sample file has no records")
+    # restore raw-ish fields the scorer expects (snapshots are already normalized)
+    scored = sorted([score(dict(r)) for r in recs], key=lambda x: -x["score"])
+    for rank, p in enumerate(scored, 1):
+        print(f"{rank:>2}. {p['score']:>5} — {p['nome']} "
+              f"[fdv=${p.get('fdv_usd', 0):,.0f} · vol=${p.get('vol_24h_usd', 0):,.0f} · "
+              f"v/l={p.get('vol_per_liquidita')}]")
+    out_dir = OUT_DIR
+    os.makedirs(out_dir, exist_ok=True)
+    path = os.path.join(out_dir, "tailscope_offline_replay.json")
+    with open(path, "w") as f:
+        json.dump({"mode": "offline-sample", "source": os.path.basename(sample_path),
+                   "scored": scored}, f, indent=1, ensure_ascii=False)
+    print(f"\nsaved -> {path}")
 
 def main():
     ts = datetime.now(timezone.utc)
@@ -152,4 +179,12 @@ def main():
     }, indent=1, ensure_ascii=False))
 
 if __name__ == "__main__":
-    main()
+    ap = argparse.ArgumentParser(description="Tailscope scorer")
+    ap.add_argument("--offline-sample", nargs="?", const=SAMPLE_PATH,
+                    default=None, metavar="SWEEP_JSON",
+                    help="re-score a bundled/older sweep snapshot offline (no key)")
+    args = ap.parse_args()
+    if args.offline_sample:
+        offline_sample(args.offline_sample)
+    else:
+        main()

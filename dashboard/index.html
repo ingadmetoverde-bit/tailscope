@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tailscope — Mission Control</title>
+<style>
+:root{--bg:#050810;--panel:#0b1220;--ink:#dfe9ff;--dim:#7d8fb5;--gold:#ffb84d;--cyan:#4dd6ff;--red:#ff5d73;--green:#3ddc97}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:"JetBrains Mono","Fira Mono",Menlo,Consolas,monospace;overflow-x:hidden}
+canvas#field{position:fixed;inset:0;z-index:0;opacity:.85}
+header{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:18px 26px;border-bottom:1px solid #16233d;background:rgba(5,8,16,.75)}
+header h1{font-size:15px;letter-spacing:.22em;color:var(--gold)}
+header .sub{font-size:10px;color:var(--dim);letter-spacing:.14em;margin-top:4px}
+.badge-live{color:var(--green);font-size:11px;letter-spacing:.18em}
+.badge-live::before{content:"● ";animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.25}}
+main{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:26px 18px 60px}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:22px 0}
+.metric{background:linear-gradient(180deg,rgba(20,32,58,.72),rgba(9,14,26,.85));border:1px solid #182a4a;border-radius:10px;padding:14px 16px}
+.metric .k{font-size:9px;letter-spacing:.2em;color:var(--dim);text-transform:uppercase}
+.metric .v{font-size:22px;margin-top:6px;color:var(--cyan)}
+.metric .v.gold{color:var(--gold)} .metric .v.green{color:var(--green)} .metric .v.red{color:var(--red)}
+section.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.card{background:rgba(11,18,32,.92);border:1px solid #182a4a;border-radius:12px;padding:18px;backdrop-filter:blur(2px)}
+.card:hover{border-color:#2a4472}
+.card h2{font-size:13px;letter-spacing:.08em;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tag{font-size:9px;padding:3px 8px;border-radius:20px;letter-spacing:.12em;border:1px solid}
+.tag.ok{color:var(--green);border-color:var(--green)} .tag.suspect{color:var(--red);border-color:var(--red)}
+.score{font-size:34px;font-weight:700;margin:10px 0 2px}
+.row{display:flex;justify-content:space-between;font-size:11px;color:var(--dim);padding:5px 0;border-bottom:1px dashed #14213a}
+.row b{color:var(--ink);font-weight:500}
+.verdict{margin-top:10px;font-size:11.5px;line-height:1.55;color:#b9c7e4}
+.bar{height:5px;border-radius:3px;background:#101c33;margin:12px 0 4px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:3px}
+footer{position:relative;z-index:2;text-align:center;padding:26px;font-size:9.5px;color:var(--dim);letter-spacing:.12em}
+a.lnk{color:var(--cyan);text-decoration:none}
+@media(max-width:640px){header{flex-direction:column;align-items:flex-start;gap:6px}}
+</style>
+</head>
+<body>
+<canvas id="field"></canvas>
+<header>
+  <div><h1>TAILSCOPE · MISSION CONTROL</h1><div class="sub">LONG-TAIL SOLANA SWEEP — AGENT v0.2</div></div>
+  <div class="badge-live">AGENT ACTIVE</div>
+</header>
+<main>
+  <div class="metrics">
+    <div class="metric"><div class="k">Tokens swept / run</div><div class="v gold">25</div></div>
+    <div class="metric"><div class="k">Verdicts issued</div><div class="v">2</div></div>
+    <div class="metric"><div class="k">Clean flow flagged</div><div class="v green">1</div></div>
+    <div class="metric"><div class="k">Wash / suspect flagged</div><div class="v red">1</div></div>
+    <div class="metric"><div class="k">KOL wallets cross-checked</div><div class="v">Cabalspy + MoS feed</div></div>
+  </div>
+  <section class="cards">
+
+    <div class="card">
+      <h2>SATINU <span class="tag ok">CLEAN-FLOW WATCH</span></h2>
+      <div class="score" style="color:var(--green)">76<span style="font-size:14px;color:var(--dim)">/100</span></div>
+      <div class="row"><span>Holders</span><b>5,023</b></div>
+      <div class="row"><span>Top-10 supply share</span><b>16% (healthy)</b></div>
+      <div class="row"><span>Buys vs sells 24h</span><b>10,467 / 7,632</b></div>
+      <div class="row"><span>Market cap / vol 24h</span><b>$413K / $111K</b></div>
+      <div class="row"><span>KOL positions</span><b>0 → PRE-KOL STAGE</b></div>
+      <div class="bar"><i style="width:76%;background:var(--green)"></i></div>
+      <div class="verdict">"One of the healthiest distributions of the day: five thousand real holders and only 16% of supply in ten hands — rare on pump.fun. No tracked KOL entered yet. Either smart wallets haven't seen it (early-entry window) or they did and passed. Next 12h discriminate."</div>
+    </div>
+
+    <div class="card">
+      <h2>GTA 7 VII <span class="tag suspect">SUSPECT — WASH FLOW</span></h2>
+      <div class="score" style="color:var(--red)">38<span style="font-size:14px;color:var(--dim)">/100</span></div>
+      <div class="row"><span>Volume 24h (headline)</span><b>$30.0M (!)</b></div>
+      <div class="row"><span>Liquidity turned</span><b>195× in 24h</b></div>
+      <div class="row"><span>Buy/sell symmetry</span><b>99.7% — bot ping-pong</b></div>
+      <div class="row"><span>Burst (vol in 6h)</span><b>82%</b></div>
+      <div class="row"><span>KOL positions</span><b>ZERO on $30M moved</b></div>
+      <div class="bar"><i style="width:38%;background:var(--red)"></i></div>
+      <div class="verdict">"Massive volume with a forged signature: mirror-image buys and sells across 26K transactions, liquidity turned 195 times, and not a single tracked professional wallet inside thirty million dollars of flow. The volume is not people. Verdict: do not follow."</div>
+    </div>
+
+  </section>
+</main>
+<footer>DATA: COINGECKO ONCHAIN API × CABALSPY KOL FEED × GMGN DISCOVERY · REPO: <a class="lnk" href="https://github.com/ingadmetoverde-bit/tailscope">github/ingadmetoverde-bit/tailscope</a> · ANALYSIS, NOT FINANCIAL ADVICE</footer>
+<script>
+const c=document.getElementById('field'),x=c.getContext('2d');let W,H;
+function fit(){W=c.width=innerWidth;H=c.height=innerHeight}
+fit();addEventListener('resize',fit);
+const N=140,P=[];
+for(let i=0;i<N;i++)P.push({a:Math.random()*Math.PI*2,r:60+Math.random()*260,s:.0018+Math.random()*.004,w:.6+Math.random()*1.8,h:Math.random()});
+function draw(t){
+ x.fillStyle='rgba(5,8,16,.16)';x.fillRect(0,0,W,H);
+ const cx=W/2,cy=H*.42;
+ for(const p of P){
+  p.a+=p.s;
+  const px=cx+Math.cos(p.a)*p.r*1.35,py=cy+Math.sin(p.a)*p.r*.55;
+  const tw=.45+.55*Math.abs(Math.sin(t*.001+p.h*9));
+  x.globalAlpha=.28*tw;
+  x.strokeStyle=p.h<.55?'#4dd6ff':(p.h<.85?'#7d8fff':'#ffb84d');
+  x.lineWidth=p.w*.7;x.beginPath();
+  const px2=cx+Math.cos(p.a-.05)*p.r*1.35,py2=cy+Math.sin(p.a-.05)*p.r*.55;
+  x.moveTo(px2,py2);x.lineTo(px,py);x.stroke();
+ }
+ x.globalAlpha=1;requestAnimationFrame(draw)
+}
+requestAnimationFrame(draw);
+</script>
+</body>
+</html>

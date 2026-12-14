@@ -17,6 +17,28 @@ human-readable verdict for each candidate:
 
 Example verdict output lives in [`reports/`](reports/).
 
+## Live demo
+
+Mission-control dashboard with the two real verdicts below (animated, static-data build):
+
+`https://plays-folders-mrna-personals.trycloudflare.com/tailscope/index.html`
+
+## Judge quickstart
+
+Requirements: Python 3.10+. No API key needed to reproduce the offline parts —
+sample data ships in the repo.
+
+```bash
+git clone https://github.com/ingadmetoverde-bit/tailscope.git
+cd tailscope
+python3 src/score_tail.py --offline-sample        # scores the shipped sample sweep
+python3 src/score_tail.py --help                  # see live flags (requires your own CoinGecko key)
+cat reports/verdetto_001_SATINU.md                # full natural-language verdict example
+cat reports/verdetto_002_GTA7VII.md               # the wash-flow catch: $30M volume, zero KOLs
+```
+
+Expected: a scored table for the sample sweep plus JSON verdict files under `reports/`.
+
 ## Why an agent, not a dashboard
 
 The scoring is deterministic, but the agent decides *what deserves investigation*,
