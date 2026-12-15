@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tailscope — Demo Storyboard</title>
+<style>
+  :root{--bg:#0a0e1a;--panel:#111827;--gold:#f0b429;--cyan:#22d3ee;--violet:#a78bfa;--txt:#e5e7eb;--dim:#94a3b8;--green:#34d399;--red:#f87171}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--txt);font-family:'JetBrains Mono','Fira Code',monospace;overflow-x:hidden}
+  .wrap{max-width:880px;margin:0 auto;padding:48px 20px 80px}
+  header{text-align:center;margin-bottom:56px}
+  header h1{font-size:2rem;letter-spacing:4px;color:var(--gold);text-shadow:0 0 24px rgba(240,180,41,.4)}
+  header p{color:var(--dim);margin-top:10px;font-size:.85rem}
+  .slide{background:var(--panel);border:1px solid #1f2937;border-radius:14px;padding:36px 32px;margin-bottom:36px;opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease;position:relative;overflow:hidden}
+  .slide.visible{opacity:1;transform:translateY(0)}
+  .slide::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--cyan),var(--violet));opacity:.7}
+  .num{position:absolute;top:18px;right:22px;font-size:2.6rem;font-weight:700;color:#1f2937}
+  .tag{display:inline-block;font-size:.65rem;letter-spacing:2px;padding:4px 10px;border:1px solid var(--cyan);border-radius:999px;color:var(--cyan);margin-bottom:16px}
+  .slide h2{font-size:1.35rem;margin-bottom:14px;color:#fff}
+  .slide p{color:var(--dim);font-size:.9rem;line-height:1.7}
+  .big{font-size:2.2rem;font-weight:700;margin:14px 0;color:var(--gold)}
+  .row{display:flex;gap:16px;flex-wrap:wrap;margin-top:18px}
+  .cell{flex:1;min-width:150px;background:#0d1424;border:1px solid #1f2937;border-radius:10px;padding:14px}
+  .cell .k{font-size:.62rem;letter-spacing:1.5px;color:var(--dim);text-transform:uppercase}
+  .cell .v{font-size:1.25rem;font-weight:700;margin-top:6px}
+  .v.g{color:var(--green)} .v.c{color:var(--cyan)} .v.o{color:var(--gold)} .v.r{color:var(--red)}
+  .bar{height:10px;background:#0d1424;border-radius:99px;margin-top:14px;overflow:hidden;border:1px solid #1f2937}
+  .bar i{display:block;height:100%;width:0;border-radius:99px;transition:width 1.6s cubic-bezier(.22,1,.36,1)}
+  .visible .bar i.w76{width:76%;background:linear-gradient(90deg,var(--green),var(--cyan))}
+  .visible .bar i.w38{width:38%;background:linear-gradient(90deg,var(--red),var(--gold))}
+  .flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:16px;font-size:.72rem}
+  .flow span{background:#0d1424;border:1px solid #1f2937;padding:8px 12px;border-radius:8px;color:var(--txt)}
+  .flow b{color:var(--cyan)}
+  .quote{border-left:3px solid var(--violet);padding:10px 16px;margin-top:16px;color:var(--txt);font-size:.82rem;line-height:1.7;background:rgba(167,139,250,.06);border-radius:0 8px 8px 0}
+  .foot{text-align:center;color:var(--dim);font-size:.72rem;margin-top:48px;letter-spacing:1px}
+  .links{margin-top:14px}
+  .links a{color:var(--cyan);text-decoration:none;border-bottom:1px dotted var(--cyan)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>TAILSCOPE</h1>
+  <p>MISSION DEMO STORYBOARD &mdash; 6 SLIDES &mdash; ALL DATA REAL</p>
+</header>
+
+<div class="slide">
+  <div class="num">01</div>
+  <span class="tag">THE PROBLEM</span>
+  <h2>Volume is not people.</h2>
+  <p>Every day ~500 new tokens launch on Solana. Most "hot" ones are coordinated bots trading in circles, faking demand. Humans reading raw volume get burned. On Dec 8, a token called <b style="color:var(--gold)">GTA 7 VII</b> showed $30M volume in 24h on a &lt;$1M cap &mdash; our agent asked the question nobody else asks: <i>who is actually inside?</i></p>
+</div>
+
+<div class="slide">
+  <div class="num">02</div>
+  <span class="tag">DATA FOUNDATION</span>
+  <h2>CoinGecko long-tail data, at work.</h2>
+  <p>Tailscope polls CoinGecko onchain endpoints for fresh Solana pools, then enriches every candidate: liquidity depth, volume/liquidity ratio, price path, and &mdash; since the Analyst plan &mdash; the <b>wallet layer</b>: balances, trades and realized PnL of every top trader. The data does not decorate the product. It <i>is</i> the product.</p>
+  <div class="flow"><span>CoinGecko pools API</span><b>&rarr;</b><span>filters</span><b>&rarr;</b><span>wallet forensics</span><b>&rarr;</b><span>score 0-100</span><b>&rarr;</b><span>verdict</span></div>
+</div>
+
+<div class="slide">
+  <div class="num">03</div>
+  <span class="tag">THE SCORE</span>
+  <h2>Six weighted components, no vibes.</h2>
+  <p>Liquidity &middot; volume/liquidity &middot; holder count &middot; top-10 concentration &middot; buy/sell balance &middot; room-to-grow. Every number is printed, every verdict cites its inputs. Two real tokens, scored the same day:</p>
+  <div class="row">
+    <div class="cell"><div class="k">SATINU &mdash; healthy launch</div><div class="big v g">76/100</div><div class="bar"><i class="w76"></i></div></div>
+    <div class="cell"><div class="k">GTA 7 VII &mdash; suspect</div><div class="big v r">38/100</div><div class="bar"><i class="w38"></i></div></div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="num">04</div>
+  <span class="tag">KOL LAYER</span>
+  <h2>The smart-money check.</h2>
+  <p>For each candidate, Tailscope counts tracked KOL wallets inside: 60 trades from 7 distinct KOLs is a signal; zero KOLs on $30M of volume is a red flag. GTA 7 VII: <b style="color:var(--red)">0 tracked KOL transactions</b>. SATINU: <b style="color:var(--cyan)">pre-KOL stage</b> &mdash; the window before professionals arrive, the most valuable moment to watch.</p>
+</div>
+
+<div class="slide">
+  <div class="num">05</div>
+  <span class="tag">THE VERDICT</span>
+  <h2>An agent that explains itself.</h2>
+  <div class="quote">&ldquo;Buy and sell counts nearly identical across 26,000 transactions &mdash; circular pattern. 82% of volume compressed in 6 hours. Zero tracked KOL wallets on $30M volume. Classification: SUSPECT. Volume is not people.&rdquo;<br>&mdash; Tailscope verdict #002, GTA 7 VII, Dec 8 2026</div>
+  <p style="margin-top:14px">Every verdict is saved, timestamped and published. The dashboard (live link in the submission) renders them in real time.</p>
+</div>
+
+<div class="slide">
+  <div class="num">06</div>
+  <span class="tag">REPRODUCIBLE</span>
+  <h2>A judge can run it in 30 seconds.</h2>
+  <div class="quote">git clone &amp;&amp; pip install -r requirements.txt &&<br>python src/scorer.py --offline-sample</div>
+  <p style="margin-top:14px">The offline sample replays the real Dec 8 sweep &mdash; full ranking, no API key, no network. Live mode uses your own CoinGecko key in <b>~/.cg_api_key</b> (never committed; see SECURITY.md).</p>
+</div>
+
+<div class="foot">
+  TAILSCOPE &mdash; LONG TAIL: A SOLANA HACKATHON (COINGECKO API &times; SUPERTeam) &mdash; DEC 2026<br>
+  <span class="links"><a href="index.html">live dashboard</a> &nbsp;&middot;&nbsp; <a href="verdicts.html">verdicts page</a> &nbsp;&middot;&nbsp; <a href="https://github.com/ingadmetoverde-bit/tailscope">github</a></span><br><br>
+  Analysis, not financial advice.
+</div>
+</div>
+<script>
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.25});
+  document.querySelectorAll('.slide').forEach(s=>io.observe(s));
+</script>
+</body>
+</html>
