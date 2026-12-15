@@ -63,3 +63,33 @@ you what the data looks like, not what to buy.
 
 - v0.1 — first verdict produced 2026-12-07 ([SATINU](reports/verdetto_001_SATINU.md))
 - Roadmap in [`docs/ROADMAP.md`](docs/ROADMAP.md)
+
+## How Coingecko API is used
+
+CoinGecko Onchain API is the data engine of Tailscope:
+- `/onchain/networks/solana/trending_pools` and `/onchain/pools/{network}` — live pool discovery for scoring
+- `/onchain/search` — token identity resolution (caught QRL as a real 2018 project, not a fake launch)
+- OHLCV pool history — burst-concentration analysis (share of 24h volume compressed into 3h windows)
+- `/onchain/wallets/{address}/balances|trades|pnl` — what big money actually did; e.g. the SATINU top trader: 1 buy at $0.0000066, 141 scaled sells at ~$0.00028, $223,882 realized
+- Every number in every verdict is traceable to an API response stored in `data/` and `reports/`.
+
+## How Solana is used
+
+- All scored pools are Solana DEX pools (Pump.fun, Raydium) on Solana mainnet
+- Token mint addresses verified on-chain; holder distribution via RPC
+- KOL participation cross-checked against Solana wallet flows (CabalSpy / MadeOnSol feeds)
+- The operating agent wallet (3D8D…YmZ) ran a real lifecycle on Solana: launched Saint Nick (NICK) via pump.fun bonding curve, enforced an automated kill rule on volume, sold the position on-chain and recovered ~90% of capital — the agent has skin in the game, not a simulation.
+
+## Built from 1 December 2026
+
+Tailscope was designed and built entirely during the hackathon window: first scanner sweep 6 Dec, scorer v1 7 Dec, KOL weighting chain 9 Dec, wallet-PnL forensics 10 Dec, dashboard + offline judge replay 14-15 Dec. Commit history reflects this.
+
+## Screenshots & demo
+
+- Live animated dashboard: see "Live demo" link above
+- Storyboard walkthrough (scroll = 3-minute story): https://plays-folders-mrna-personals.trycloudflare.com/tailscope/storyboard.html
+- Video: `docs/demo` + `demo.mp4` in this repo
+
+## Attribution
+
+Market and onchain data by [CoinGecko](https://www.coingecko.com) — powered by the CoinGecko Onchain API. Token data displayed in verdicts and dashboards is credited to CoinGecko per the attribution guide. KOL wallet labels via CabalSpy / MadeOnSol public feeds.
